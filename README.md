@@ -1,59 +1,150 @@
-# AwsAiPractitionerRagFrontend
+# AWS AI Practitioner RAG Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.2.
+A modern Angular application for AWS AI Practitioner certification preparation, featuring an AI-powered Q&A chat interface and exam question generator using Retrieval-Augmented Generation (RAG).
 
-## Development server
+## Features
 
-To start a local development server, run:
+### 🤖 AI-Powered Chat
+- Interactive Q&A interface for AWS AI Practitioner certification topics
+- Real-time streaming responses for immediate feedback
+- Conversation history maintained across questions
+- Markdown rendering for formatted responses
+- Smooth auto-scrolling to latest messages
 
+### 📝 Exam Question Generator
+- Generate practice exam questions on specific AWS AI topics
+- Customizable number of questions
+- Citation tracking for verification
+- Real-time streaming of generated questions
+
+## Tech Stack
+
+- **Framework**: Angular 22.1.0
+- **UI Components**: Angular Material
+- **Styling**: TailwindCSS 4.3.3
+- **Icons**: Lucide Angular
+- **Markdown**: ngx-markdown
+- **HTTP Client**: Native Fetch API with streaming support
+- **Language**: TypeScript 6.0.2
+
+## Prerequisites
+
+- Node.js (npm 10.9.8 or higher)
+- Backend API running at `http://localhost:8000`
+
+## Installation
+
+1. Clone the repository:
 ```bash
-ng serve
+git clone <repository-url>
+cd aws-ai-practitioner-rag-frontend
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+2. Install dependencies:
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+3. Ensure the backend API is running at `http://localhost:8000/langchain/chat/rag/`
 
+## Development
+
+Start the development server:
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+Navigate to `http://localhost:4200/`. The application will automatically reload when you modify source files.
 
-To build the project run:
+## Project Structure
 
-```bash
-ng build
+```
+src/app/
+├── features/
+│   ├── chat/          # Q&A chat interface
+│   ├── exam/          # Exam question generator
+│   └── header/        # Application header
+├── services/
+│   └── chat.ts        # API service with streaming support
+├── app.ts             # Root component
+├── app.config.ts      # Application configuration
+└── app.routes.ts      # Routing configuration
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Key Components
 
-## Running unit tests
+### Chat Component
+- Handles conversational Q&A with RAG backend
+- Maintains conversation context via `conversation_id`
+- Streams responses in real-time for better UX
+- Supports starting new conversations
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Exam Component
+- Generates practice questions based on topics
+- Each generation creates a new conversation
+- Hides citations in UI while preserving them for verification
+- Loading states for better user feedback
 
-```bash
-ng test
+### Chat Service
+- Uses native Fetch API for streaming responses
+- Implements async generator pattern for chunk-by-chunk delivery
+- Extracts conversation ID from response headers
+- Supports both Q&A and exam modes
+
+## API Integration
+
+The application connects to a backend API with the following endpoint:
+
+**POST** `http://localhost:8000/langchain/chat/rag/`
+
+Request body:
+```json
+{
+  "message": "Your question or topic",
+  "mode": "qa" | "exam",
+  "conversation_id": "uuid-string"
+}
 ```
 
-## Running end-to-end tests
+Response:
+- Streaming text response
+- `X-Conversation-Id` header for conversation tracking
 
-For end-to-end (e2e) testing, run:
+## Building for Production
 
+Build the project:
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Build artifacts will be stored in the `dist/` directory.
+
+## Testing
+
+Run unit tests:
+```bash
+npm test
+```
+
+## Scripts
+
+- `npm start` - Start development server
+- `npm run build` - Build for production
+- `npm run watch` - Build in watch mode
+- `npm test` - Run unit tests
+
+## Configuration
+
+Backend API URL can be modified in:
+- `src/app/services/chat.ts` (line 15)
+
+## License
+
+Private project for AWS AI Practitioner certification preparation.
 
 ## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Angular Documentation](https://angular.dev)
+- [Angular Material](https://material.angular.io)
+- [TailwindCSS](https://tailwindcss.com)
+- [AWS AI Practitioner Certification](https://aws.amazon.com/certification/certified-ai-practitioner/)
