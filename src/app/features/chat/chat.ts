@@ -59,4 +59,8 @@ export class Chat {
     }
   }
 
+  startNewChat() {
+    this.chatMessages.set([]);
+    this.conversationId.set('');
+  }
 }

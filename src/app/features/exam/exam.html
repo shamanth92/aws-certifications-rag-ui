@@ -17,7 +17,10 @@
 
         <div class="overflow-y-auto h-[50vh]">
             @if (isLoading() && !questions()) {
-                <p class="text-gray-400">Generating questions...</p>
+                <div class="bg-white p-4 rounded-lg border border-gray-300 flex items-center gap-2">
+                    <mat-progress-spinner mode="indeterminate" diameter="20"></mat-progress-spinner>
+                    <p class="text-gray-400">Generating questions...</p>
+                </div>
             } @else if (questions()) {
                 <div class="bg-white p-4 rounded-lg border border-gray-300 whitespace-pre-wrap">{{ displayedQuestions() }}</div>
             }

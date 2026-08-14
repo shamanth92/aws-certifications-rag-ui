@@ -1,9 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ChatService } from '../../services/chat';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-exam',
-  imports: [],
+  imports: [MatProgressSpinnerModule],
   templateUrl: './exam.html',
   styleUrl: './exam.scss',
 })
