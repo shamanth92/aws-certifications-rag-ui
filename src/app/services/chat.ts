@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 @Injectable({
     providedIn: 'root'
@@ -12,7 +13,7 @@ export class ChatService {
     // conversation_id is read from the response header since the body is now
     // the raw streamed answer text, not JSON.
     async *streamAnswer(params: { message: string; mode: string; conversation_id: string }) {
-        const response = await fetch('http://localhost:8000/langchain/chat/rag/', {
+        const response = await fetch(`${environment.apiUrl}/langchain/chat/rag/`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(params)
